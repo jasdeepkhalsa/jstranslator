@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>jstranslator — read JavaScript in plain human language</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>jstranslator</h1>
+      <p>Paste JavaScript or TypeScript. Read it back in plain human language.</p>
+    </header>
+
+    <main>
+      <section class="pane">
+        <div class="pane-head">
+          <label for="code">Code</label>
+          <div class="controls">
+            <label for="syntax" class="visually-hidden">Syntax</label>
+            <select id="syntax">
+              <option value="js">JavaScript</option>
+              <option value="jsx">JSX</option>
+              <option value="ts" selected>TypeScript</option>
+              <option value="tsx">TSX</option>
+            </select>
+            <button type="button" data-example="sample">2013 sample</button>
+            <button type="button" data-example="modern">Modern TS</button>
+          </div>
+        </div>
+        <textarea id="code" spellcheck="false" autofocus></textarea>
+      </section>
+
+      <section class="pane">
+        <div class="pane-head">
+          <label for="locale">Translation</label>
+          <div class="controls">
+            <select id="locale"></select>
+            <button type="button" id="copy">Copy</button>
+          </div>
+        </div>
+        <output id="output"></output>
+        <p id="status" role="status"></p>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Built on a real AST (<a href="https://babeljs.io/docs/babel-parser">@babel/parser</a>),
+        rendered through small per-dialect catalogues.
+        <a href="https://github.com/jasdeepkhalsa/jstranslator">Source on GitHub</a>.
+      </p>
+    </footer>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
