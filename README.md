@@ -1,117 +1,220 @@
-## jstranslator - JavaScript Translator ##
-A JavaScript to Human-English translator.
+# jstranslator
 
-Take any JavaScript file and put it through `jstranslator.js` to understand how the code works in plain English.
+**Read JavaScript and TypeScript back in plain human language** — British English,
+Punjabi, Scots, Irish English, Nigerian Pidgin, or a pirate's.
 
-### Problem Definition ###
-Whilst reading JavaScript, in my mind I am constantly translating the code into human english, so I decided in true programmer-lazy fashion to write a script to do this "translating" for me automatically.
+```console
+$ npx jstranslator examples/sample.js --locale sco
+Mak an auld-farrant variable `boolean`, stertin aff as aye.
+Mak an auld-farrant variable `string`, stertin aff as the wirds "string".
+Mak an auld-farrant variable `emptylist`, stertin aff as a toom list.
+Mak a function cried `func`. It taks the yin thing `number`:
+  Mak an auld-farrant variable `result`, stertin aff as `number` an 1 thegither.
+  Gie back `result`.
+```
 
-It will also probably help those new to JavaScript to help understand the language better.
+Written in 2013 as a pile of regular expressions. Rebuilt on a real parser, because
+the original could not tell the difference between the word `if` in your code and the
+word `if` inside one of your strings.
 
-Further, I realized something very interesting...
+---
 
-...Unlike human-to-human translations, machine-to-human translations can be much more accurate because the rules of programming exist under a set of strict conditions and parameters.
+## What changed, and why it matters
 
-Therefore, machine-to-human translation engines have the opportunity to really become extremely accurate and useful, especially in helping us understand more complex programs and undocumented code.
+The 2013 version ran a list of `String.replace` calls over the raw source text. It had
+no idea what any of it meant, so it rewrote characters wherever it found them — inside
+strings, inside comments, inside variable names — and produced output that was still
+basically JavaScript with some words swapped:
 
-### How It Works ###
-The script uses regular expressions to count, find and replace code. Simples.
+```
+variable true or false (boolean) #equals# true;
+if the following condition is true:  (true or false (boolean) #is absolutely equal to# true) {
+```
 
-Existing comments are preserved.
+This version parses the file into a syntax tree with
+[`@babel/parser`](https://babeljs.io/docs/babel-parser), walks that tree, and writes
+actual sentences:
 
-Here is a (very) basic `input` and `output`:
+```
+Make an old-style variable `boolean`, starting as true.
+If `boolean` is exactly true:
+  Log true in the console.
+```
 
-#### Input (sample.js) ####
-	var boolean = true;
-	var string = "string";
-	var number = 1;
-	var list = [1, [1,2,'3',["four",5,"six"]], "3"];
-	var emptylist = [];
-	
-	function func(number) {
-		var result = number + 1;
-		return result;
-	}
-	
-	// comment
-	
-	var object = {
-		1 : 1,
-		2 : {0:0, '0':{'key':'value'}},
-		"3" : "3"
-	};
-	
-	if (boolean === true) {
-		console.log(true);
-	} else if (boolean == false) {
-		console.log(false);
-	} else {
-		console.log("else");
-	}
-	
-	for (key in object) {
-		for (value in object[key]) {
-			console.log(value);
-			console.log(object[key]);
-		}
-	}
-	
-	/* block comment */
-	
-	for(var i = 0;i<list.length;i++){
-		console.log(list[i]);
-	}
+Because it works from structure rather than text, it understands the modern language:
+classes, `async`/`await`, generators, destructuring, optional chaining, modules, JSX —
+and all of TypeScript's type syntax.
 
-#### Output ####
-	variable true or false (boolean) #equals# true; 
-	variable string #equals# "string"; 
-	variable number #equals# 1; 
-	variable list #equals# [1, [1,2,'3',["four",5,"six"]], "3"]; 
-	variable emptylist #equals# [] (empty list); 
-	
-	create the function func(number) {
-		variable result #equals# number + 1; 
-		and outputs result; 
-	}
-	
-	// comment
-	
-	variable object #equals# {
-		1 : 1,
-		2 : {0:0, '0':{'key':'value'}},
-		"3" : "3"
-	}; 
-	
-	if the following condition is true:  (true or false (boolean) #is absolutely equal to# true) {
-		log in the console: (true); 
-	} otherwise if the following condition is true:  (true or false (boolean) #is equal to# false) {
-		log in the console: (false); 
-	} otherwise {
-		log in the console: ("otherwise"); 
-	}
-	
-	for (key inside object) {
-		for (value inside object[key]) {
-			log in the console: (value); 
-			log in the console: (object[key]); 
-		}
-	}
-	
-	/* block comment */
-	
-	for(variable i #equals# 0; i#is less than#list.length; i#increase by one#){
-		log in the console: (list[i]); 
-	}
+## Install
 
-### To Do ###
-* Switch to using [esprima.js](http://esprima.org/) for wider code coverage and more accurate translations
-* Add in support for more complex coding scenarios e.g. prototypal inheritance, anonymous functions, asynchronous functions, callbacks etc.
-* Add in support for plugging in multiple, custom translations (e.g. JavaScript to US English, JavaScript to French - cool idea huh?)
-* Use popular libraries such as `jQuery`, `Backbone.js` as a litmus test
+```console
+npm install jstranslator
+```
 
-### Author & Version ###
-v0.0.1 (pre-Alpha) by Jasdeep Khalsa. Not for production use.
+Needs Node 20.19+. Works in the browser too — there is no filesystem access anywhere in
+the library.
 
-### Contact ###
-* Email: jasdeep {at} simplyspiritdesign {dot} com
-* Twitter: [@JasdeepKhalsa1](http://twitter.com/@JasdeepKhalsa1)
+## Use it
+
+### Command line
+
+```console
+jstranslator file.ts                     # British English
+jstranslator file.ts --locale pa         # Punjabi
+jstranslator file.ts --json              # the phrase tree, not prose
+cat file.js | jstranslator -             # from stdin
+jstranslator --locales                   # list the dialects
+```
+
+### Library
+
+```ts
+import { translate, describe, listLocales } from 'jstranslator';
+
+translate('const total = 0;');
+// → 'Fix `total` as 0.'
+
+translate('const total = 0;', { locale: 'pcm' });
+// → 'Hold `total` as 0, e no go change.'
+
+describe('const total = 0;').phrases;
+// → [{ id: 'declare.const', values: { name: …, value: …, type: 'none' } }]
+```
+
+`describe()` is the interesting one. It returns a **language-neutral phrase tree** —
+what the code does, with no human language attached. That is machine-readable output
+you can feed to something else, and it is why adding a dialect never touches any code.
+
+### Playground
+
+```console
+npm run dev
+```
+
+Paste code, pick a dialect, watch it translate as you type.
+
+## How it works
+
+Three stages, each testable on its own:
+
+```
+source ──parse──► syntax tree ──describe──► phrase tree ──render──► text
+       @babel/parser            no language yet        catalogue applied here
+```
+
+A phrase names *what was said* and supplies the moving parts, never the words:
+
+```jsonc
+{ "id": "declare.const", "values": { "name": …, "value": … } }
+```
+
+The catalogue turns that into a sentence:
+
+```jsonc
+"declare.const": "Fix {name} as {value}{type, select, none {} other {, of type {type}}}."
+```
+
+Messages are [ICU MessageFormat](https://formatjs.io/docs/core-concepts/icu-syntax/), so
+plurals and optional clauses follow each language's own rules rather than being glued
+together with string concatenation.
+
+Well-known APIs get their own messages, which is where most of the accuracy comes from.
+`console.log(x)` is not "ask `console` to `log` with `x`" — it is "log `x` in the
+console", and in Scots, "shout `x` intae the console".
+
+There is more detail in [docs/architecture.md](docs/architecture.md).
+
+## The dialects
+
+| Locale | Language | Messages | Inherits |
+| --- | --- | --- | --- |
+| `en-GB` | British English (simplified) | 230 | — |
+| `pa` | ਪੰਜਾਬੀ — Punjabi, Gurmukhi | 230 | `en-GB` |
+| `pa-Latn` | Punjabi, romanised | 222 | `pa` |
+| `sco` | Scots | 73 | `en-GB` |
+| `pcm` | Naijá — Nigerian Pidgin | 70 | `en-GB` |
+| `en-IE` | Irish English | 53 | `en-GB` |
+| `en-x-pirate` | Pirate | 48 | `en-GB` |
+
+The same line, seven ways:
+
+```js
+console.log(list[i]);
+```
+
+| Locale | Output |
+| --- | --- |
+| `en-GB` | Log item `i` of `list` in the console. |
+| `sco` | Shout thing `i` oot o `list` intae the console. |
+| `en-IE` | Stick item `i` of `list` up in the console. |
+| `pcm` | Put number `i` for inside `list` for console. |
+| `en-x-pirate` | Cry item `i` of `list` from the crow's nest. |
+| `pa` | \`list\` ਦੀ \`i\` ਵਾਲੀ ਚੀਜ਼ ਨੂੰ ਕੰਸੋਲ ਵਿੱਚ ਲਿਖੋ। |
+| `pa-Latn` | \`list\` dee \`i\` vaalee cheez nu console vich likho. |
+
+Only `en-GB` has to be complete. Everything else sets `"extends"` and overrides just the
+lines worth saying differently — which is why Pirate is 48 messages rather than 230.
+
+**Adding your own is one JSON file and no code.** See
+[docs/writing-a-dialect.md](docs/writing-a-dialect.md), and
+[docs/message-keys.md](docs/message-keys.md) for the full key reference.
+
+## Why not messagevisor, or an off-the-shelf i18n system?
+
+Worth answering, since it was the first thing considered.
+[Messagevisor](https://messagevisor.com) is a genuinely good Git-native i18n system — ICU
+support, locale inheritance, translation tests, a generated review UI. It was installed
+and run against this project before the current design was chosen.
+
+It was not adopted because of the authoring shape. Messagevisor stores one file per
+message key with every locale inside it, which suits a product where translators work key
+by key. Here the unit of work is a *dialect*: someone sits down and writes Scots. Under
+that model, adding Scots would be a diff across ~230 files instead of adding one.
+
+So the catalogues are plain JSON, one file per dialect, with the same ICU messages
+underneath. If this ever grows real translators and a review workflow, the messages port
+across as they are — they are ordinary ICU strings, and the inheritance model is the same
+idea.
+
+## Development
+
+```console
+npm install
+npm test          # unit tests, in-source tests and snapshots
+npm run typecheck
+npm run build     # library + type declarations
+npm run dev       # the playground
+```
+
+Tests are [Vitest](https://vitest.dev). Small ones live **in the source file** next to
+what they cover:
+
+```ts
+if (import.meta.vitest) {
+  const { it, expect } = import.meta.vitest;
+  it('collapses whitespace in quoted source', () => {
+    expect(collapse('a\n  b')).toBe('a b');
+  });
+}
+```
+
+These are stripped from the built output. Anything broader lives in `test/`.
+
+Two tests keep the catalogues honest: every message the walker can emit **must** exist in
+`en-GB`, and every message in every dialect **must** be a key the walker actually emits. A
+new phrase cannot ship without wording, and a typo in a dialect override fails the build
+rather than silently doing nothing.
+
+## Limitations
+
+- Bitwise operators and JSX bodies are quoted as source rather than described.
+- Type annotations are quoted as written. They are already declarative, and prosifying a
+  conditional type helps nobody.
+- The non-English dialects are written by hand and would benefit from a native speaker's
+  eye. Corrections very welcome — they are one JSON file.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
+
+Originally by Jasdeep Khalsa ([@JasdeepKhalsa1](https://twitter.com/JasdeepKhalsa1)).

@@ -1,2 +1,9 @@
+node_modules/
+dist/
+dist-demo/
+coverage/
+*.tsbuildinfo
+
 .npmignore
 .project
+.DS_Store

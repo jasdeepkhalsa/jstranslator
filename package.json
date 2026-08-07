@@ -1,0 +1,68 @@
+{
+  "name": "jstranslator",
+  "version": "1.0.0",
+  "description": "Translate JavaScript and TypeScript into plain human language \u2014 British English, Punjabi, Scots, Irish English, Nigerian Pidgin and more.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Jasdeep Khalsa",
+  "homepage": "https://github.com/jasdeepkhalsa/jstranslator#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jasdeepkhalsa/jstranslator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jasdeepkhalsa/jstranslator/issues"
+  },
+  "keywords": [
+    "javascript",
+    "typescript",
+    "ast",
+    "babel",
+    "translation",
+    "i18n",
+    "plain-english",
+    "explain",
+    "education"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "jstranslator": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "locales",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "vite --config vite.demo.config.ts",
+    "build": "vite build && tsc --project tsconfig.build.json",
+    "build:demo": "vite build --config vite.demo.config.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "docs:keys": "node scripts/generate-message-keys.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@babel/parser": "^8.0.4",
+    "intl-messageformat": "^11.2.13"
+  },
+  "devDependencies": {
+    "@babel/types": "^8.0.4",
+    "@types/node": "^26.1.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.2.0",
+    "vitest": "^4.1.10"
+  }
+}

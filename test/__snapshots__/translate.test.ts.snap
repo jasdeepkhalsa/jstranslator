@@ -1,0 +1,250 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`worked examples > translates a modern TypeScript file 1`] = `
+"Bring in \`readFile\` from \`node:fs/promises\`.
+Bring in the type \`Logger\` from \`./logging.js\`.
+Describe the shape of \`Order\`:
+  \`id\` is \`string\`.
+  \`total\` is \`number\`.
+  \`note\` is optionally \`string\`.
+Give the name \`Currency\` to the type \`'GBP' | 'EUR'\`.
+List the fixed choices for \`Status\`:
+  \`Pending\`, which is the text "pending".
+  \`Shipped\`, which is the text "shipped".
+Share this with other files:
+  Fix \`VAT_RATE\` as 0.2.
+Share this with other files:
+  Define an async function called \`loadOrders\`. It takes the arguments \`path\` of type \`string\` and \`logger\`, an optional \`Logger\`, and hands back \`Promise<Order[]>\`:
+    Try this:
+      Fix \`raw\` as the result of calling \`readFile\` with \`path\` and the text "utf8", once it is ready.
+      Fix \`orders\` as \`raw\` read as JSON.
+      Hand back the parts of \`orders\` that match (a short function that takes \`order\` and gives back (\`order\`'s \`total\` is more than 0)).
+    If that goes wrong (the problem is called \`error\`):
+      Ask \`logger\` to \`warn\` with the pieced-together text \`could not read \${path}\`.
+      Hand back an empty list.
+Share this with other files:
+  Describe a kind of thing called \`Basket\`:
+    It has \`#items\`, starting as an empty list, of type \`Order[]\`.
+    The class itself has \`empty\`, starting as a new \`Basket\`.
+    To make one, take (\`currency\` of type \`Currency\`, which defaults to the text "GBP"):
+    Reading \`total\` gives:
+      Hand back this object's \`#items\` boiled down to one value using (a short function that takes \`sum\` and \`item\` and gives back (\`sum\` plus \`item\`'s \`total\`)) and 0.
+    It can \`add\`, taking \`order\` of type \`Order\`, and giving back \`this\`:
+      Add \`order\` to the end of this object's \`#items\`.
+      Hand back this object.
+Fix \`names\` as a list of 3 things: the text "ada", the text "grace" and the text "katherine".
+Fix \`shouted\` as \`names\` with every item put through (a short function that takes \`name\` and gives back (\`name\` in capitals)) joined into one piece of text with the text ", " in between.
+Pull \`length\` out of \`names\`.
+Take the first 2 items of \`names\` and call \`first\` and \`rest\`.
+For each \`name\` in \`names\`:
+  Log (if \`name\` is exactly the text "ada" then the text "the first", otherwise \`name\`) in the console.
+Share \`Basket\` as this file's main export."
+`;
+
+exports[`worked examples > translates it into every dialect > en-GB 1`] = `
+"Make an old-style variable \`boolean\`, starting as true.
+Make an old-style variable \`string\`, starting as the text "string".
+Make an old-style variable \`number\`, starting as 1.
+Make an old-style variable \`list\`, starting as a list of 3 things: 1, (a list of 4 things: 1, 2, the text "3" and (a list of 3 things: the text "four", 5 and the text "six")) and the text "3".
+Make an old-style variable \`emptylist\`, starting as an empty list.
+Define a function called \`func\`. It takes the argument \`number\`:
+  Make an old-style variable \`result\`, starting as \`number\` plus 1.
+  Hand back \`result\`.
+Note: comment
+Make an old-style variable \`object\`, starting as an object with the fields \`1\`, \`2\` and \`3\`.
+If \`boolean\` is exactly true:
+  Log true in the console.
+Otherwise, if \`boolean\` loosely equals false:
+  Log false in the console.
+Otherwise:
+  Log the text "else" in the console.
+For each key \`key\` in \`object\`:
+  For each key \`value\` in item \`key\` of \`object\`:
+    Log \`value\` in the console.
+    Log item \`key\` of \`object\` in the console.
+Note: block comment
+Loop, starting with \`i\` at 0, carrying on while \`i\` is less than how many things are in \`list\` and after each pass add one to \`i\`:
+  Log item \`i\` of \`list\` in the console."
+`;
+
+exports[`worked examples > translates it into every dialect > en-IE 1`] = `
+"Make an oul-fashioned variable \`boolean\`, starting off as true, so it is.
+Make an oul-fashioned variable \`string\`, starting off as the text "string".
+Make an oul-fashioned variable \`number\`, starting off as 1.
+Make an oul-fashioned variable \`list\`, starting off as a list of 3 things: 1, (a list of 4 things: 1, 2, the text "3" and (a list of 3 things: the text "four", 5 and the text "six")) and the text "3".
+Make an oul-fashioned variable \`emptylist\`, starting off as an empty oul list.
+Here's a function called \`func\`. It takes the one thing \`number\`:
+  Make an oul-fashioned variable \`result\`, starting off as \`number\` plus 1.
+  Hand back \`result\`.
+Now: comment
+Make an oul-fashioned variable \`object\`, starting off as an object with the fields \`1\`, \`2\` and \`3\`.
+If \`boolean\` is your man true, so it is exactly, so:
+  Stick true, so it is up in the console.
+And if not, if \`boolean\` loosely equals false, so it is:
+  Stick false, so it is up in the console.
+And if not:
+  Stick the text "else" up in the console.
+For every key \`key\` in \`object\`:
+  For every key \`value\` in item \`key\` of \`object\`:
+    Stick \`value\` up in the console.
+    Stick item \`key\` of \`object\` up in the console.
+Now: block comment
+Loop, starting with \`i\` at 0, carrying on while \`i\` is smaller than how many things are in \`list\` and after each pass add one to \`i\`:
+  Stick item \`i\` of \`list\` up in the console."
+`;
+
+exports[`worked examples > translates it into every dialect > en-x-pirate 1`] = `
+"Stow aye in an old barrel marked \`boolean\`.
+Stow the text "string" in an old barrel marked \`string\`.
+Stow 1 in an old barrel marked \`number\`.
+Stow a chest o 3 things: 1, (a chest o 4 things: 1, 2, the text "3" an (a chest o 3 things: the text "four", 5 an the text "six")) an the text "3" in an old barrel marked \`list\`.
+Stow an empty chest in an old barrel marked \`emptylist\`.
+Here be a bit o work called \`func\`. It takes the one thing \`number\`:
+  Stow \`number\` plus 1 in an old barrel marked \`result\`.
+  Hand back \`result\`.
+Mark ye: comment
+Stow an object with the fields \`1\`, \`2\` an \`3\` in an old barrel marked \`object\`.
+If \`boolean\` be exactly aye, then:
+  Cry aye from the crow's nest.
+Elsewise, if \`boolean\` loosely equals nay:
+  Cry nay from the crow's nest.
+Elsewise:
+  Cry the text "else" from the crow's nest.
+Fer every key \`key\` in \`object\`:
+  Fer every key \`value\` in item \`key\` of \`object\`:
+    Cry \`value\` from the crow's nest.
+    Cry item \`key\` of \`object\` from the crow's nest.
+Mark ye: block comment
+Loop, starting with \`i\` at 0, carrying on while \`i\` be less than how many things be in \`list\` an after each pass add one to \`i\`:
+  Cry item \`i\` of \`list\` from the crow's nest."
+`;
+
+exports[`worked examples > translates it into every dialect > pa 1`] = `
+"\`boolean\` ਨਾਂ ਦਾ ਪੁਰਾਣੇ ਢੰਗ ਵਾਲਾ ਵੇਰੀਏਬਲ ਬਣਾਓ, ਸ਼ੁਰੂ ਵਿੱਚ ਸਹੀ।
+\`string\` ਨਾਂ ਦਾ ਪੁਰਾਣੇ ਢੰਗ ਵਾਲਾ ਵੇਰੀਏਬਲ ਬਣਾਓ, ਸ਼ੁਰੂ ਵਿੱਚ ਲਿਖਤ "string"।
+\`number\` ਨਾਂ ਦਾ ਪੁਰਾਣੇ ਢੰਗ ਵਾਲਾ ਵੇਰੀਏਬਲ ਬਣਾਓ, ਸ਼ੁਰੂ ਵਿੱਚ 1।
+\`list\` ਨਾਂ ਦਾ ਪੁਰਾਣੇ ਢੰਗ ਵਾਲਾ ਵੇਰੀਏਬਲ ਬਣਾਓ, ਸ਼ੁਰੂ ਵਿੱਚ 3 ਚੀਜ਼ਾਂ ਦੀ ਸੂਚੀ: 1, (4 ਚੀਜ਼ਾਂ ਦੀ ਸੂਚੀ: 1, 2, ਲਿਖਤ "3" ਅਤੇ (3 ਚੀਜ਼ਾਂ ਦੀ ਸੂਚੀ: ਲਿਖਤ "four", 5 ਅਤੇ ਲਿਖਤ "six")) ਅਤੇ ਲਿਖਤ "3"।
+\`emptylist\` ਨਾਂ ਦਾ ਪੁਰਾਣੇ ਢੰਗ ਵਾਲਾ ਵੇਰੀਏਬਲ ਬਣਾਓ, ਸ਼ੁਰੂ ਵਿੱਚ ਖਾਲੀ ਸੂਚੀ।
+\`func\` ਨਾਂ ਦਾ ਫੰਕਸ਼ਨ ਬਣਾਓ। ਇਹ ਦਲੀਲ \`number\` ਲੈਂਦਾ ਹੈ:
+  \`result\` ਨਾਂ ਦਾ ਪੁਰਾਣੇ ਢੰਗ ਵਾਲਾ ਵੇਰੀਏਬਲ ਬਣਾਓ, ਸ਼ੁਰੂ ਵਿੱਚ \`number\` ਜਮ੍ਹਾਂ 1।
+  \`result\` ਵਾਪਸ ਕਰੋ।
+ਨੋਟ: comment
+\`object\` ਨਾਂ ਦਾ ਪੁਰਾਣੇ ਢੰਗ ਵਾਲਾ ਵੇਰੀਏਬਲ ਬਣਾਓ, ਸ਼ੁਰੂ ਵਿੱਚ ਆਬਜੈਕਟ ਜਿਸ ਵਿੱਚ ਖਾਨੇ \`1\`, \`2\` ਅਤੇ \`3\` ਹਨ।
+ਜੇ \`boolean\` ਬਿਲਕੁਲ ਸਹੀ ਹੈ:
+  ਸਹੀ ਨੂੰ ਕੰਸੋਲ ਵਿੱਚ ਲਿਖੋ।
+ਨਹੀਂ ਤਾਂ, ਜੇ \`boolean\` ਢਿੱਲੇ ਤੌਰ ਤੇ ਗਲਤ ਬਰਾਬਰ ਹੈ:
+  ਗਲਤ ਨੂੰ ਕੰਸੋਲ ਵਿੱਚ ਲਿਖੋ।
+ਨਹੀਂ ਤਾਂ:
+  ਲਿਖਤ "else" ਨੂੰ ਕੰਸੋਲ ਵਿੱਚ ਲਿਖੋ।
+\`object\` ਵਿੱਚਲੇ ਹਰੇਕ ਖਾਨੇ \`key\` ਲਈ:
+  \`object\` ਦੀ \`key\` ਵਾਲੀ ਚੀਜ਼ ਵਿੱਚਲੇ ਹਰੇਕ ਖਾਨੇ \`value\` ਲਈ:
+    \`value\` ਨੂੰ ਕੰਸੋਲ ਵਿੱਚ ਲਿਖੋ।
+    \`object\` ਦੀ \`key\` ਵਾਲੀ ਚੀਜ਼ ਨੂੰ ਕੰਸੋਲ ਵਿੱਚ ਲਿਖੋ।
+ਨੋਟ: block comment
+ਲੂਪ ਚਲਾਓ, \`i\` ਨੂੰ 0 ਤੋਂ ਸ਼ੁਰੂ ਕਰਕੇ, ਜਦ ਤੱਕ \`i\` \`list\` ਵਿੱਚ ਕਿੰਨੀਆਂ ਚੀਜ਼ਾਂ ਹਨ ਤੋਂ ਘੱਟ ਹੈ ਅਤੇ ਹਰ ਗੇੜ ਬਾਅਦ \`i\` ਵਿੱਚ ਇੱਕ ਜੋੜੋ:
+  \`list\` ਦੀ \`i\` ਵਾਲੀ ਚੀਜ਼ ਨੂੰ ਕੰਸੋਲ ਵਿੱਚ ਲਿਖੋ।"
+`;
+
+exports[`worked examples > translates it into every dialect > pa-Latn 1`] = `
+"\`boolean\` naan da puraane dhang vaalaa variable banaao, shuroo vich sahi.
+\`string\` naan da puraane dhang vaalaa variable banaao, shuroo vich likhat "string".
+\`number\` naan da puraane dhang vaalaa variable banaao, shuroo vich 1.
+\`list\` naan da puraane dhang vaalaa variable banaao, shuroo vich 3 cheezaan dee soochee: 1, (4 cheezaan dee soochee: 1, 2, likhat "3" ate (3 cheezaan dee soochee: likhat "four", 5 ate likhat "six")) ate likhat "3".
+\`emptylist\` naan da puraane dhang vaalaa variable banaao, shuroo vich khaalee soochee.
+\`func\` naan da function banaao. eh daleel \`number\` lainda hai:
+  \`result\` naan da puraane dhang vaalaa variable banaao, shuroo vich \`number\` jamaan 1.
+  \`result\` vaapas karo.
+Note: comment
+\`object\` naan da puraane dhang vaalaa variable banaao, shuroo vich object jis vich khaane \`1\`, \`2\` ate \`3\` han.
+je \`boolean\` bilkul sahi hai:
+  sahi nu console vich likho.
+nahin taan, je \`boolean\` dhille taur te galat baraabar hai:
+  galat nu console vich likho.
+nahin taan:
+  likhat "else" nu console vich likho.
+\`object\` vichle harek khaane \`key\` laee:
+  \`object\` dee \`key\` vaalee cheez vichle harek khaane \`value\` laee:
+    \`value\` nu console vich likho.
+    \`object\` dee \`key\` vaalee cheez nu console vich likho.
+Note: block comment
+loop chalaao, \`i\` nu 0 ton shuroo karke, jad takk \`i\` \`list\` vich kinneeaan cheezaan han ton ghatt hai ate har gerh baad \`i\` vich ikk jorho:
+  \`list\` dee \`i\` vaalee cheez nu console vich likho."
+`;
+
+exports[`worked examples > translates it into every dialect > pcm 1`] = `
+"Make one old-style variable \`boolean\`, e go start as true.
+Make one old-style variable \`string\`, e go start as di word "string".
+Make one old-style variable \`number\`, e go start as 1.
+Make one old-style variable \`list\`, e go start as one list wey get 3 things: 1, (one list wey get 4 things: 1, 2, di word "3" an (one list wey get 3 things: di word "four", 5 an di word "six")) an di word "3".
+Make one old-style variable \`emptylist\`, e go start as one empty list.
+Make one function wey dem call \`func\`. E dey collect di one thing \`number\`:
+  Make one old-style variable \`result\`, e go start as \`number\` plus 1.
+  Give back \`result\`.
+Note say: comment
+Make one old-style variable \`object\`, e go start as one object wey get di fields \`1\`, \`2\` an \`3\`.
+If \`boolean\` na exactly true:
+  Put true for console.
+If no be so, if \`boolean\` loosely equals false:
+  Put false for console.
+If no be so:
+  Put di word "else" for console.
+For every key \`key\` wey dey inside \`object\`:
+  For every key \`value\` wey dey inside number \`key\` for inside \`object\`:
+    Put \`value\` for console.
+    Put number \`key\` for inside \`object\` for console.
+Note say: block comment
+Loop, starting with \`i\` at 0, carrying on while \`i\` small pass how many things dey inside \`list\` an after each pass add one give \`i\`:
+  Put number \`i\` for inside \`list\` for console."
+`;
+
+exports[`worked examples > translates it into every dialect > sco 1`] = `
+"Mak an auld-farrant variable \`boolean\`, stertin aff as aye.
+Mak an auld-farrant variable \`string\`, stertin aff as the wirds "string".
+Mak an auld-farrant variable \`number\`, stertin aff as 1.
+Mak an auld-farrant variable \`list\`, stertin aff as a list o 3 things: 1, (a list o 4 things: 1, 2, the wirds "3" an (a list o 3 things: the wirds "four", 5 an the wirds "six")) an the wirds "3".
+Mak an auld-farrant variable \`emptylist\`, stertin aff as a toom list.
+Mak a function cried \`func\`. It taks the yin thing \`number\`:
+  Mak an auld-farrant variable \`result\`, stertin aff as \`number\` an 1 thegither.
+  Gie back \`result\`.
+Mind: comment
+Mak an auld-farrant variable \`object\`, stertin aff as an object with the fields \`1\`, \`2\` an \`3\`.
+Gin \`boolean\` is jist exactly aye:
+  Shout aye intae the console.
+Or else, gin \`boolean\` loosely equals naw:
+  Shout naw intae the console.
+Or else:
+  Shout the wirds "else" intae the console.
+Fur ilka key \`key\` in \`object\`:
+  Fur ilka key \`value\` in thing \`key\` oot o \`object\`:
+    Shout \`value\` intae the console.
+    Shout thing \`key\` oot o \`object\` intae the console.
+Mind: block comment
+Loop, starting with \`i\` at 0, carrying on while \`i\` is wee-er than hoo mony things are in \`list\` an after each pass pit wan oan \`i\`:
+  Shout thing \`i\` oot o \`list\` intae the console."
+`;
+
+exports[`worked examples > translates the original 2013 sample 1`] = `
+"Make an old-style variable \`boolean\`, starting as true.
+Make an old-style variable \`string\`, starting as the text "string".
+Make an old-style variable \`number\`, starting as 1.
+Make an old-style variable \`list\`, starting as a list of 3 things: 1, (a list of 4 things: 1, 2, the text "3" and (a list of 3 things: the text "four", 5 and the text "six")) and the text "3".
+Make an old-style variable \`emptylist\`, starting as an empty list.
+Define a function called \`func\`. It takes the argument \`number\`:
+  Make an old-style variable \`result\`, starting as \`number\` plus 1.
+  Hand back \`result\`.
+Note: comment
+Make an old-style variable \`object\`, starting as an object with the fields \`1\`, \`2\` and \`3\`.
+If \`boolean\` is exactly true:
+  Log true in the console.
+Otherwise, if \`boolean\` loosely equals false:
+  Log false in the console.
+Otherwise:
+  Log the text "else" in the console.
+For each key \`key\` in \`object\`:
+  For each key \`value\` in item \`key\` of \`object\`:
+    Log \`value\` in the console.
+    Log item \`key\` of \`object\` in the console.
+Note: block comment
+Loop, starting with \`i\` at 0, carrying on while \`i\` is less than how many things are in \`list\` and after each pass add one to \`i\`:
+  Log item \`i\` of \`list\` in the console."
+`;
